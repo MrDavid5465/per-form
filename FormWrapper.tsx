@@ -6,7 +6,7 @@ import type { FormWrapperProps, Field } from './types';
 // field's definition (type, label, options, and any template-specific extras
 // like a custom field type's own props) passes through untouched, so a
 // schema only needs to declare what should show a field, nothing more.
-const FORM_INTERNAL_KEYS = ['section', 'sectionCollapsed', 'required', 'validations', 'display', 'defaultValue', 'defaultNull'];
+const FORM_INTERNAL_KEYS = ['section', 'sectionCollapsed', 'page', 'required', 'validations', 'display', 'defaultValue', 'defaultNull'];
 
 function fieldRenderProps(definition: Field): Record<string, any> {
   const rest: Record<string, any> = {};

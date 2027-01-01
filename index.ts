@@ -8,6 +8,7 @@ export { convert } from './converter';
 export { listValidations, resolveRowSchema } from './listValidations';
 export { default as useRowCommit } from './useRowCommit';
 export type { UseRowCommitOptions } from './useRowCommit';
+export { default as useWizard, isWizard, fieldsOnPage } from './useWizard';
 export { unflatten, range } from './utils';
 export type {
   Field,
@@ -29,5 +30,7 @@ export type {
   Schema,
   SchemaDefinition,
   ValidationErrors,
+  WizardDefinition,
+  WizardPage,
   FormWrapperProps,
 } from './types';

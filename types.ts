@@ -45,11 +45,30 @@ export interface Field {
   /** Set on any field within a section to start that whole section
    *  collapsed rather than per-form's normal default-open behavior. */
   sectionCollapsed?: boolean;
+  /** The page or pages of a wizard this field is on, by the name
+   *  WizardDefinition.pages declares. Without one it is on every page. */
+  page?: string | string[];
   required?: boolean;
   validations?: Array<Validation>;
   display?: boolean;
   defaultValue?: any;
   defaultNull?: any;
+}
+
+export interface WizardPage {
+  /** What fields refer to. */
+  name: string;
+  /** What people see. */
+  label: string;
+}
+
+/** A form shown a page at a time; see useWizard. */
+export interface WizardDefinition<T> {
+  /** In the order Back and Next go through them. */
+  pages: WizardPage[];
+  /** Where the list of pages goes, beside the page itself. Default 'left'. */
+  navigation?: 'left' | 'right' | 'none';
+  fields: SchemaDefinition<T>;
 }
 
 /** Context handed to every row-level callback on a `list` field. */

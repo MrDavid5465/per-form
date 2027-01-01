@@ -87,9 +87,30 @@ function TaskForm({ onSave }: { onSave: (values: any) => void }) {
 | `defaultNull` | none | Submitted instead of `''` for an empty field |
 | `converter` | none | `(key, values, defaultNull, dirty) => value`, overrides the type's converter at submit |
 | `section`, `sectionCollapsed` | none | Groups fields into collapsible sections |
+| `page` | every page | The wizard page or pages (`string \| string[]`) the field is on, by name; see below |
 
 Every other property is passed through to the template (and, in Fabric.tsx,
 on to the Fluent control). `display` is accepted but has no effect.
+
+## Wizards
+
+A wizard declares its pages once, and each field names the page it is on:
+
+```ts
+const setup: WizardDefinition<Setup> = {
+  pages: [{ name: 'who', label: 'About you' }, { name: 'rig', label: 'Your rig' }],
+  navigation: 'left', // or 'right', or 'none': where the list of pages goes
+  fields: {
+    name: { type: 'text', label: 'Name', page: 'who', required: true },
+    seat: { type: 'text', label: 'Seat', page: 'rig' },
+    note: { type: 'text', label: 'Note', page: ['who', 'rig'] },
+  },
+};
+```
+
+`useWizard` says which page shows and where Back and Next lead. All pages are
+one `useForm`, so values survive turning them. A field that names a page the
+wizard doesn't have is an error.
 
 ## Gotchas when the form feeds a GraphQL mutation
 
